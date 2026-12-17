@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icône au trait de Data Vador (même dessin que branding/arcticons/data_vador.svg). Couleur : celle du texte. -->
+<!-- Icône au trait de Data Vador (même dessin que branding/arcticons/data_vador.svg) : deux faisceaux croisés.
+     Couleur : celle du texte. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="40dp" android:height="40dp" android:viewportWidth="48" android:viewportHeight="48"
     android:tint="@color/kit_texte">
     <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.4" android:strokeLineCap="round" android:strokeLineJoin="round"
-        android:pathData="M14.5 34.5v-6M20.5 34.5v-11M26.5 34.5v-16M32.5 34.5v-21M10.5 38.5h27" />
+        android:pathData="M13.393 31.071L31.071 13.393A2.5 2.5 0 0 1 34.607 16.929L16.929 34.607A2.5 2.5 0 0 1 13.393 31.071Z M23.293 19.757L16.929 13.393A2.5 2.5 0 0 0 13.393 16.929L19.757 23.293 M28.243 24.707L34.607 31.071A2.5 2.5 0 0 1 31.071 34.607L24.707 28.243" />
 </vector>
