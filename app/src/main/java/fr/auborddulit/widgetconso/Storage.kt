@@ -20,7 +20,30 @@ enum class Operator(val key: String, val label: String) {
     RED("red", "RED by SFR"),
 }
 
-enum class ColorMode { OPERATOR, DYNAMIC, CUSTOM }
+/** Ancien réglage des couleurs (avant le kit graphisme) : lu seulement pour convertir les widgets déjà posés. */
+private enum class OldColorMode { OPERATOR, DYNAMIC, CUSTOM }
+
+/**
+ * Couleur d'une ligne du widget : Système (couleur principale du téléphone), un des 6 accents
+ * du kit graphisme, ou Perso. [key] est la valeur enregistrée : elle ne change jamais.
+ */
+enum class LineColor(val key: String) {
+    SYSTEME("systeme"), SARCELLE("sarcelle"), BLEU("bleu"), PRUNE("prune"),
+    CUIVRE("cuivre"), OCRE("ocre"), VERT("vert"), PERSO("perso");
+
+    companion object {
+        fun fromKey(key: String?): LineColor? = entries.firstOrNull { it.key == key }
+    }
+}
+
+/** Fond du widget (règle commune du kit graphisme). */
+enum class WidgetBackground(val key: String) {
+    OPAQUE("opaque"), SEMI("semi"), TRANSPARENT("transparent");
+
+    companion object {
+        fun fromKey(key: String?): WidgetBackground? = entries.firstOrNull { it.key == key }
+    }
+}
 
 enum class NumberFormat { USED, REMAINING, PERCENT }
 
@@ -184,13 +207,32 @@ class Prefs(context: Context) {
         set(v) = sp.edit().putLong("red_token_exp", v).apply()
 
     // --- Apparence du widget ---
-    var widgetColorMode: ColorMode
-        get() = runCatching { ColorMode.valueOf(str("w_colors", ColorMode.OPERATOR.name)) }.getOrDefault(ColorMode.OPERATOR)
-        set(v) = putStr("w_colors", v.name)
-    /** Opacité du fond, 0 à 100 %. */
-    var widgetOpacity: Int
-        get() = sp.getInt("w_opacity", 90)
-        set(v) = sp.edit().putInt("w_opacity", v.coerceIn(0, 100)).apply()
+    // Anciens réglages (avant le kit graphisme), lus seulement pour la conversion.
+    private val oldColorMode: OldColorMode
+        get() = runCatching { OldColorMode.valueOf(str("w_colors", OldColorMode.OPERATOR.name)) }.getOrDefault(OldColorMode.OPERATOR)
+    private val oldOpacity: Int get() = sp.getInt("w_opacity", 90)
+
+    /** Couleur de la ligne Bouygues. Par défaut Système ; un ancien réglage « Perso » reste Perso. */
+    var bytelLineColor: LineColor
+        get() = LineColor.fromKey(sp.getString("w_line_color_bytel", null))
+            ?: if (oldColorMode == OldColorMode.CUSTOM) LineColor.PERSO else LineColor.SYSTEME
+        set(v) = putStr("w_line_color_bytel", v.key)
+
+    /** Couleur de la ligne RED. Par défaut Cuivre, pour bien distinguer les deux lignes. */
+    var redLineColor: LineColor
+        get() = LineColor.fromKey(sp.getString("w_line_color_red", null))
+            ?: if (oldColorMode == OldColorMode.CUSTOM) LineColor.PERSO else LineColor.CUIVRE
+        set(v) = putStr("w_line_color_red", v.key)
+
+    /** Fond du widget. L'ancienne opacité (0 à 100 %) est convertie : 90 % et plus = opaque, 40 % et plus = semi. */
+    var widgetBackground: WidgetBackground
+        get() = WidgetBackground.fromKey(sp.getString("w_fond", null)) ?: when {
+            oldOpacity >= 90 -> WidgetBackground.OPAQUE
+            oldOpacity >= 40 -> WidgetBackground.SEMI
+            else -> WidgetBackground.TRANSPARENT
+        }
+        set(v) = putStr("w_fond", v.key)
+
     var widgetFormat: NumberFormat
         get() = runCatching { NumberFormat.valueOf(str("w_format", NumberFormat.USED.name)) }.getOrDefault(NumberFormat.USED)
         set(v) = putStr("w_format", v.name)
@@ -200,12 +242,12 @@ class Prefs(context: Context) {
     var redName: String
         get() = str("w_name_red").ifBlank { "RED" }
         set(v) = putStr("w_name_red", v.trim())
-    /** Couleurs imposées (mode Perso). */
+    /** Couleurs Perso de chaque ligne (gardées depuis l'ancien réglage « Perso » s'il existait). */
     var bytelColor: Int
-        get() = sp.getInt("w_color_bytel", 0xFF0090C8.toInt())
+        get() = sp.getInt("w_color_bytel", 0xFF0F6E66.toInt())
         set(v) = sp.edit().putInt("w_color_bytel", v).apply()
     var redColor: Int
-        get() = sp.getInt("w_color_red", 0xFFE2001A.toInt())
+        get() = sp.getInt("w_color_red", 0xFFA3520F.toInt())
         set(v) = sp.edit().putInt("w_color_red", v).apply()
     var secondNumber: SecondNumber
         get() = runCatching { SecondNumber.valueOf(str("w_second", SecondNumber.MARGIN.name)) }.getOrDefault(SecondNumber.MARGIN)

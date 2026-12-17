@@ -14,3 +14,7 @@ dependencyResolutionManagement {
 }
 rootProject.name = "WidgetConso4G"
 include(":app")
+
+// Kit graphisme commun (sous-module Git, voir kit-graphisme-app/BRANCHER-LE-KIT.md) : couleurs et textes communs.
+include(":kit-base")
+project(":kit-base").projectDir = file("kit-graphisme-app/kit-base")

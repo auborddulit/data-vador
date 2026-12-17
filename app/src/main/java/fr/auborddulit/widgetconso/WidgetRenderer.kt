@@ -10,10 +10,10 @@ import android.os.Build
 import android.util.SizeF
 import android.view.View
 import android.widget.RemoteViews
-import androidx.annotation.RequiresApi
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import io.github.auborddulit.kit.base.R as KitR
 
 /** Construit les RemoteViews du widget selon l'apparence choisie. */
 object WidgetRenderer {
@@ -31,45 +31,47 @@ object WidgetRenderer {
         val track: Int,
     )
 
-    private fun operatorPalette(night: Boolean) = if (night) Palette(
-        bg = 0xFF1B222C.toInt(), text = 0xFFFFFFFF.toInt(), textSecondary = 0xB3FFFFFF.toInt(),
-        error = 0xFFFFB4AB.toInt(), bytel = 0xFF33B8E6.toInt(), red = 0xFFFF5A6A.toInt(),
-        track = 0x33FFFFFF,
-    ) else Palette(
-        bg = 0xFFF7F9FC.toInt(), text = 0xFF1A1C1E.toInt(), textSecondary = 0xFF5C6168.toInt(),
-        error = 0xFFB3261E.toInt(), bytel = 0xFF0090C8.toInt(), red = 0xFFE2001A.toInt(),
-        track = 0x26808890,
-    )
-
-    /** Couleurs du téléphone (Material You), Android 12+. */
-    @RequiresApi(Build.VERSION_CODES.S)
-    private fun dynamicPalette(ctx: Context, night: Boolean): Palette {
-        fun c(id: Int) = ctx.getColor(id)
-        return if (night) Palette(
-            bg = c(android.R.color.system_neutral1_900),
-            text = c(android.R.color.system_neutral1_50),
-            textSecondary = c(android.R.color.system_neutral2_200),
-            error = 0xFFFFB4AB.toInt(),
-            bytel = c(android.R.color.system_accent1_200),
-            red = c(android.R.color.system_accent3_200),
-            track = c(android.R.color.system_accent1_800),
-        ) else Palette(
-            bg = c(android.R.color.system_neutral1_50),
-            text = c(android.R.color.system_neutral1_900),
-            textSecondary = c(android.R.color.system_neutral2_700),
-            error = 0xFFB3261E.toInt(),
-            bytel = c(android.R.color.system_accent1_600),
-            red = c(android.R.color.system_accent3_600),
-            track = c(android.R.color.system_accent1_100),
-        )
+    /** Contexte forcé en thème clair ou sombre, pour lire les couleurs du kit (values / values-night). */
+    private fun themed(ctx: Context, night: Boolean): Context {
+        val conf = Configuration(ctx.resources.configuration)
+        conf.uiMode = (conf.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
+            (if (night) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO)
+        return ctx.createConfigurationContext(conf)
     }
 
-    private fun palette(ctx: Context, p: Prefs, night: Boolean): Palette = when {
-        p.widgetColorMode == ColorMode.DYNAMIC && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
-            dynamicPalette(ctx, night)
-        p.widgetColorMode == ColorMode.CUSTOM ->
-            operatorPalette(night).copy(bytel = p.bytelColor, red = p.redColor)
-        else -> operatorPalette(night)
+    /**
+     * Couleur d'une ligne. Système = couleur principale du téléphone (Android 12+), sinon Sarcelle.
+     * Perso = la couleur choisie, la même en clair et en sombre.
+     */
+    fun lineColor(ctx: Context, choice: LineColor, custom: Int, night: Boolean): Int {
+        val c = themed(ctx, night)
+        return when (choice) {
+            LineColor.SYSTEME ->
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    ctx.getColor(if (night) android.R.color.system_accent1_200 else android.R.color.system_accent1_600)
+                } else c.getColor(KitR.color.kit_sarcelle)
+            LineColor.SARCELLE -> c.getColor(KitR.color.kit_sarcelle)
+            LineColor.BLEU -> c.getColor(KitR.color.kit_bleu)
+            LineColor.PRUNE -> c.getColor(KitR.color.kit_prune)
+            LineColor.CUIVRE -> c.getColor(KitR.color.kit_cuivre)
+            LineColor.OCRE -> c.getColor(KitR.color.kit_ocre)
+            LineColor.VERT -> c.getColor(KitR.color.kit_vert)
+            LineColor.PERSO -> custom or 0xFF000000.toInt()
+        }
+    }
+
+    /** Couleurs du kit graphisme : fond de carte, textes, piste des barres, erreur ; et la couleur de chaque ligne. */
+    private fun palette(ctx: Context, p: Prefs, night: Boolean): Palette {
+        val c = themed(ctx, night)
+        return Palette(
+            bg = c.getColor(KitR.color.kit_carte),
+            text = c.getColor(KitR.color.kit_texte),
+            textSecondary = c.getColor(KitR.color.kit_texte_secondaire),
+            error = c.getColor(KitR.color.kit_erreur),
+            bytel = lineColor(ctx, p.bytelLineColor, p.bytelColor, night),
+            red = lineColor(ctx, p.redLineColor, p.redColor, night),
+            track = c.getColor(KitR.color.kit_separateur),
+        )
     }
 
     /** Même couleur à 35 % : remplissage "temps écoulé" de la barre. */
@@ -174,9 +176,14 @@ object WidgetRenderer {
             )
         }
 
-        // Fond : couleur + opacité
+        // Fond : couleur de carte du kit, opaque, à 50 % ou transparent
         color(R.id.bg, "setColorFilter") { it.bg }
-        v.setInt(R.id.bg, "setImageAlpha", (p.widgetOpacity * 255 / 100).coerceIn(0, 255))
+        val alpha = when (p.widgetBackground) {
+            WidgetBackground.OPAQUE -> 255
+            WidgetBackground.SEMI -> 128
+            WidgetBackground.TRANSPARENT -> 0
+        }
+        v.setInt(R.id.bg, "setImageAlpha", alpha)
 
         val marker = p.timeMarker
 
@@ -216,7 +223,7 @@ object WidgetRenderer {
             else if (err != null && !isLoginError(err)) value = "⚠ $value"
             v.setTextViewText(valueId, value)
             color(valueId, "setTextColor") { if (err != null) it.error else it.text }
-            color(nameId, "setTextColor", accent)
+            color(nameId, "setTextColor") { it.text }
             barColors(barId, accent)
 
             // Deuxième nombre : couleur d'accent, rouge seulement si la marge est négative
@@ -250,7 +257,7 @@ object WidgetRenderer {
                         if (r.resetDate != null || days != null) append(" · ")
                         append("màj ${time(r.updatedAt)}")
                     }
-                    else -> "Ouvrez l'app pour configurer"
+                    else -> "Ouvre l'app pour la configurer"
                 }
                 v.setTextViewText(infoId, info)
                 color(infoId, "setTextColor") { if (err != null) it.error else it.textSecondary }

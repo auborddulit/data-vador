@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget settings screen (English, default). French: values-fr. Common texts (kit_…) come from the design kit. -->
+<resources>
+    <string name="rw_titre">Conso 4G widget</string>
+    <string name="rw_section_contenu">Content</string>
+    <string name="rw_chiffres">Numbers</string>
+    <string name="rw_chiffres_utilise">Used</string>
+    <string name="rw_chiffres_restant">Left</string>
+    <string name="rw_chiffres_pourcent" formatted="false">%</string>
+
+    <string name="rw_deuxieme">Second number</string>
+    <string name="rw_deuxieme_marge">Margin</string>
+    <string name="rw_deuxieme_jour">GB per day</string>
+    <string name="rw_deuxieme_jours">Days left</string>
+    <string name="rw_aucun">None</string>
+    <string name="rw_deuxieme_marge_aide" formatted="false">What you’d have left at renewal at this pace (in GB, or in % if the numbers are in %). Negative and red: you’ll go over.</string>
+    <string name="rw_deuxieme_jour_aide">What you can use each day until renewal.</string>
+    <string name="rw_deuxieme_jours_aide">The number of days until renewal.</string>
+    <string name="rw_deuxieme_aucun_aide">No second number.</string>
+
+    <string name="rw_temps">Time elapsed</string>
+    <string name="rw_temps_repere">Marker</string>
+    <string name="rw_temps_barre">Bar</string>
+    <string name="rw_temps_teinte">Tint</string>
+    <string name="rw_temps_repere_aide">A line marks today in the bar: if your usage goes past it, you’re using data faster than the month goes by.</string>
+    <string name="rw_temps_barre_aide">A thin bar under each usage bar shows how much of the month has passed.</string>
+    <string name="rw_temps_teinte_aide">The light part of each bar shows how much of the plan period has passed.</string>
+    <string name="rw_temps_aucun_aide">No indication of the time elapsed.</string>
+
+    <string name="rw_couleur_hex">Color code (#RRGGBB)</string>
+
+    <string name="rw_section_noms">Names and refresh</string>
+    <string name="rw_nom_bytel">Name shown (Bouygues line)</string>
+    <string name="rw_nom_red">Name shown (RED line)</string>
+    <string name="rw_actualisation">Automatic refresh</string>
+    <string name="rw_actualisation_30">Every 30 min</string>
+    <string name="rw_actualisation_60">Every hour</string>
+    <string name="rw_actualisation_180">Every 3 hours</string>
+    <string name="rw_actualisation_360">Every 6 hours</string>
+    <string name="rw_actualisation_aide">Android may delay a refresh a little to save battery.</string>
+
+    <string name="rw_enregistrer">Save</string>
+</resources>
