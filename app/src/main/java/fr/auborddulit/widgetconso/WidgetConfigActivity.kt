@@ -2,34 +2,42 @@ package fr.auborddulit.widgetconso
 
 import android.appwidget.AppWidgetManager
 import android.content.Intent
-import android.os.Build
-import android.graphics.Color
+import android.content.res.Configuration
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.Gravity
 import android.view.View
 import android.widget.EditText
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.AccessibilityDelegateCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.widget.NestedScrollView
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
-import com.google.android.material.slider.Slider
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import io.github.auborddulit.kit.base.R as KitR
 
 /**
- * Apparence du widget. S'ouvre depuis l'app, à l'ajout du widget (Android < 12)
- * ou par appui long sur le widget (Android 12+). Les changements s'appliquent tout de suite.
+ * Réglage du widget, au modèle commun du kit graphisme : aperçu, contenu, apparence, bouton.
+ * S'ouvre depuis l'app, à l'ajout du widget (Android < 12) ou par appui long sur le widget (Android 12+).
+ * Chaque changement s'applique tout de suite au widget et à l'aperçu.
  */
 class WidgetConfigActivity : AppCompatActivity() {
     private lateinit var p: Prefs
     private lateinit var preview: FrameLayout
-    private lateinit var bytelPicker: ColorPicker
-    private lateinit var redPicker: ColorPicker
+    private lateinit var bytelPicker: LineColorPicker
+    private lateinit var redPicker: LineColorPicker
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -37,69 +45,24 @@ class WidgetConfigActivity : AppCompatActivity() {
         setContentView(R.layout.activity_widget_config)
         p = Prefs(this)
 
-        // Lancé par le lanceur pour un widget : on valide d'emblée (réglages par défaut si on quitte)
+        // Lancé par le lanceur pour un nouveau widget : on valide d'emblée (réglages par défaut si on quitte)
         val widgetId = intent?.extras?.getInt(
             AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID
         ) ?: AppWidgetManager.INVALID_APPWIDGET_ID
+        val nouveau = widgetId != AppWidgetManager.INVALID_APPWIDGET_ID && Build.VERSION.SDK_INT < Build.VERSION_CODES.S
         if (widgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
             setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId))
         }
 
         findViewById<MaterialToolbar>(R.id.toolbar).setNavigationOnClickListener { finish() }
         findViewById<NestedScrollView>(R.id.scroll).padForSystemBars()
-        findViewById<MaterialButton>(R.id.btn_done).setOnClickListener { finish() }
+        findViewById<MaterialButton>(R.id.btn_done).apply {
+            setText(if (nouveau) KitR.string.kit_ajouter_widget else R.string.rw_enregistrer)
+            setOnClickListener { finish() }
+        }
         preview = findViewById(R.id.widget_preview)
 
-        // Couleurs
-        val colors = findViewById<MaterialButtonToggleGroup>(R.id.color_group)
-        val dynamicOk = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-        findViewById<MaterialButton>(R.id.color_dynamic).isEnabled = dynamicOk
-        if (!dynamicOk) {
-            findViewById<TextView>(R.id.color_hint).text =
-                "Les couleurs du téléphone (Material You) demandent Android 12 ou plus."
-        }
-        colors.check(
-            when {
-                p.widgetColorMode == ColorMode.DYNAMIC && dynamicOk -> R.id.color_dynamic
-                p.widgetColorMode == ColorMode.CUSTOM -> R.id.color_custom
-                else -> R.id.color_operator
-            }
-        )
-        colors.addOnButtonCheckedListener { _, id, checked ->
-            if (!checked) return@addOnButtonCheckedListener
-            p.widgetColorMode = when (id) {
-                R.id.color_dynamic -> ColorMode.DYNAMIC
-                R.id.color_custom -> ColorMode.CUSTOM
-                else -> ColorMode.OPERATOR
-            }
-            updateCustomVisibility()
-            applyChanges()
-        }
-
-        // Noms et couleurs perso
-        bindName(R.id.bytel_name_input, p.bytelName.takeIf { it != "Bouygues" } ?: "") { p.bytelName = it }
-        bindName(R.id.red_name_input, p.redName.takeIf { it != "RED" } ?: "") { p.redName = it }
-        bytelPicker = ColorPicker(
-            findViewById(R.id.bytel_swatches), findViewById(R.id.bytel_hex), p.bytelColor
-        ) { p.bytelColor = it; applyChanges() }
-        redPicker = ColorPicker(
-            findViewById(R.id.red_swatches), findViewById(R.id.red_hex), p.redColor
-        ) { p.redColor = it; applyChanges() }
-        updateCustomVisibility()
-
-        // Transparence
-        val label = findViewById<TextView>(R.id.opacity_label)
-        val slider = findViewById<Slider>(R.id.opacity_slider)
-        slider.value = (p.widgetOpacity / 5 * 5).toFloat()
-        slider.setLabelFormatter { "${it.toInt()} %" }
-        label.text = "Opacité : ${p.widgetOpacity} %"
-        slider.addOnChangeListener { _, value, _ ->
-            p.widgetOpacity = value.toInt()
-            label.text = "Opacité : ${value.toInt()} %"
-            applyChanges()
-        }
-
-        // Format des chiffres
+        // --- Contenu : chiffres
         val format = findViewById<MaterialButtonToggleGroup>(R.id.format_group)
         format.check(
             when (p.widgetFormat) {
@@ -118,76 +81,115 @@ class WidgetConfigActivity : AppCompatActivity() {
             applyChanges()
         }
 
-        // Deuxième nombre
-        val secondIds = mapOf(
-            SecondNumber.MARGIN to R.id.s_margin, SecondNumber.PER_DAY to R.id.s_day,
-            SecondNumber.DAYS to R.id.s_days, SecondNumber.NONE to R.id.s_none,
+        // --- Contenu : deuxième nombre (4 choix : une ligne qui ouvre une liste)
+        val seconds = listOf(
+            Choice(SecondNumber.MARGIN, R.string.rw_deuxieme_marge, R.string.rw_deuxieme_marge_aide),
+            Choice(SecondNumber.PER_DAY, R.string.rw_deuxieme_jour, R.string.rw_deuxieme_jour_aide),
+            Choice(SecondNumber.DAYS, R.string.rw_deuxieme_jours, R.string.rw_deuxieme_jours_aide),
+            Choice(SecondNumber.NONE, R.string.rw_aucun, R.string.rw_deuxieme_aucun_aide),
         )
-        val secondHint = findViewById<TextView>(R.id.second_hint)
-        fun describeSecond(m: SecondNumber) {
-            secondHint.text = when (m) {
-                SecondNumber.MARGIN -> "Ce qu'il vous resterait au renouvellement à ce rythme (en Go, ou en % si les chiffres sont en %). Négatif et en rouge : dépassement prévu. " +
-                    "L'estimation suit surtout le rythme régulier du forfait en début de mois, puis votre rythme réel."
-                SecondNumber.PER_DAY -> "Ce que vous pouvez consommer chaque jour jusqu'au renouvellement."
-                SecondNumber.DAYS -> "Le nombre de jours avant le renouvellement."
-                SecondNumber.NONE -> "Pas de deuxième nombre."
+        bindChoiceRow(R.id.row_second, R.id.second_value, R.id.second_hint, R.string.rw_deuxieme, seconds,
+            current = { p.secondNumber }) { p.secondNumber = it; applyChanges() }
+
+        // --- Contenu : temps écoulé du forfait
+        val times = listOf(
+            Choice(TimeMarker.TICK, R.string.rw_temps_repere, R.string.rw_temps_repere_aide),
+            Choice(TimeMarker.BAR, R.string.rw_temps_barre, R.string.rw_temps_barre_aide),
+            Choice(TimeMarker.TINT, R.string.rw_temps_teinte, R.string.rw_temps_teinte_aide),
+            Choice(TimeMarker.NONE, R.string.rw_aucun, R.string.rw_temps_aucun_aide),
+        )
+        bindChoiceRow(R.id.row_time, R.id.time_value, R.id.time_hint, R.string.rw_temps, times,
+            current = { p.timeMarker }) { p.timeMarker = it; applyChanges() }
+
+        // --- Apparence : fond
+        val fond = findViewById<MaterialButtonToggleGroup>(R.id.fond_group)
+        fond.check(
+            when (p.widgetBackground) {
+                WidgetBackground.OPAQUE -> R.id.fond_opaque
+                WidgetBackground.SEMI -> R.id.fond_semi
+                WidgetBackground.TRANSPARENT -> R.id.fond_transparent
             }
-        }
-        val secondGroup = findViewById<MaterialButtonToggleGroup>(R.id.second_group)
-        secondGroup.check(secondIds.getValue(p.secondNumber))
-        describeSecond(p.secondNumber)
-        secondGroup.addOnButtonCheckedListener { _, id, checked ->
+        )
+        fond.addOnButtonCheckedListener { _, id, checked ->
             if (!checked) return@addOnButtonCheckedListener
-            val m = secondIds.entries.first { it.value == id }.key
-            p.secondNumber = m
-            describeSecond(m)
+            p.widgetBackground = when (id) {
+                R.id.fond_semi -> WidgetBackground.SEMI
+                R.id.fond_transparent -> WidgetBackground.TRANSPARENT
+                else -> WidgetBackground.OPAQUE
+            }
             applyChanges()
         }
 
-        // Temps écoulé du forfait
-        val timeIds = mapOf(
-            TimeMarker.TICK to R.id.t_tick, TimeMarker.BAR to R.id.t_bar,
-            TimeMarker.TINT to R.id.t_tint, TimeMarker.NONE to R.id.t_none,
+        // --- Apparence : une couleur par ligne (deux lignes peuvent avoir la même)
+        bytelPicker = LineColorPicker(
+            findViewById(R.id.bytel_swatches), findViewById(R.id.bytel_hex_box), findViewById(R.id.bytel_hex),
+            p.bytelLineColor, p.bytelColor,
+            onChoice = { p.bytelLineColor = it; applyChanges() },
+            onCustom = { p.bytelColor = it; applyChanges() },
         )
-        val timeHint = findViewById<TextView>(R.id.time_hint)
-        fun describeTime(m: TimeMarker) {
-            timeHint.text = when (m) {
-                TimeMarker.TICK -> "Un trait marque la date du jour dans la barre : si la conso le dépasse, vous consommez plus vite que le mois."
-                TimeMarker.BAR -> "Une fine barre sous chaque barre de conso montre la part du mois écoulée : comparez les deux longueurs."
-                TimeMarker.TINT -> "La partie claire de chaque barre montre le temps écoulé du forfait."
-                TimeMarker.NONE -> "Pas d'indication du temps écoulé."
-            }
-        }
-        val timeGroup = findViewById<MaterialButtonToggleGroup>(R.id.time_group)
-        timeGroup.check(timeIds.getValue(p.timeMarker))
-        describeTime(p.timeMarker)
-        timeGroup.addOnButtonCheckedListener { _, id, checked ->
-            if (!checked) return@addOnButtonCheckedListener
-            val m = timeIds.entries.first { it.value == id }.key
-            p.timeMarker = m
-            describeTime(m)
-            applyChanges()
-        }
+        redPicker = LineColorPicker(
+            findViewById(R.id.red_swatches), findViewById(R.id.red_hex_box), findViewById(R.id.red_hex),
+            p.redLineColor, p.redColor,
+            onChoice = { p.redLineColor = it; applyChanges() },
+            onCustom = { p.redColor = it; applyChanges() },
+        )
+        findViewById<TextView>(R.id.color_hint).setText(
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) KitR.string.kit_accent_aide_systeme
+            else KitR.string.kit_accent_aide_sans_systeme
+        )
 
-        // Fréquence d'actualisation
-        val freqs = mapOf(R.id.r30 to 30, R.id.r60 to 60, R.id.r180 to 180, R.id.r360 to 360)
-        val refresh = findViewById<MaterialButtonToggleGroup>(R.id.refresh_group)
-        refresh.check(freqs.entries.firstOrNull { it.value == p.refreshMinutes }?.key ?: R.id.r60)
-        refresh.addOnButtonCheckedListener { _, id, checked ->
-            if (!checked) return@addOnButtonCheckedListener
-            p.refreshMinutes = freqs[id] ?: 60
+        // --- Noms et actualisation
+        bindName(R.id.bytel_name_input, p.bytelName.takeIf { it != "Bouygues" } ?: "") { p.bytelName = it }
+        bindName(R.id.red_name_input, p.redName.takeIf { it != "RED" } ?: "") { p.redName = it }
+        val refreshes = listOf(
+            Choice(30, R.string.rw_actualisation_30), Choice(60, R.string.rw_actualisation_60),
+            Choice(180, R.string.rw_actualisation_180), Choice(360, R.string.rw_actualisation_360),
+        )
+        bindChoiceRow(R.id.row_refresh, R.id.refresh_value, null, R.string.rw_actualisation, refreshes,
+            current = { p.refreshMinutes }) {
+            p.refreshMinutes = it
             RefreshWorker.schedule(this)
         }
 
+        updateTitles()
         renderPreview()
     }
 
-    private fun updateCustomVisibility() {
-        val custom = p.widgetColorMode == ColorMode.CUSTOM
-        val vis = if (custom) View.VISIBLE else View.GONE
-        findViewById<View>(R.id.bytel_color_box).visibility = vis
-        findViewById<View>(R.id.red_color_box).visibility = vis
-        findViewById<View>(R.id.names_hint).visibility = if (custom) View.GONE else View.VISIBLE
+    /** Un choix d'une liste : sa valeur, son nom, et la phrase d'aide affichée sous la ligne. */
+    private data class Choice<T>(val value: T, @StringRes val label: Int, @StringRes val hint: Int? = null)
+
+    /** Ligne « titre … valeur › » qui ouvre une liste à choix unique, avec l'aide du choix en dessous. */
+    private fun <T> bindChoiceRow(
+        rowId: Int, valueId: Int, hintId: Int?, @StringRes title: Int,
+        choices: List<Choice<T>>, current: () -> T, onPick: (T) -> Unit,
+    ) {
+        val value = findViewById<TextView>(valueId)
+        val hint = hintId?.let { findViewById<TextView>(it) }
+        fun show() {
+            val c = choices.firstOrNull { it.value == current() } ?: choices.first()
+            value.setText(c.label)
+            if (hint != null) {
+                if (c.hint != null) { hint.setText(c.hint); hint.visibility = View.VISIBLE } else hint.visibility = View.GONE
+            }
+        }
+        show()
+        findViewById<View>(rowId).setOnClickListener {
+            val selected = choices.indexOfFirst { it.value == current() }.coerceAtLeast(0)
+            MaterialAlertDialogBuilder(this)
+                .setTitle(title)
+                .setSingleChoiceItems(choices.map { getString(it.label) }.toTypedArray(), selected) { dialog, which ->
+                    onPick(choices[which].value)
+                    show()
+                    dialog.dismiss()
+                }
+                .show()
+        }
+    }
+
+    /** Les titres des rangées de couleurs suivent les noms affichés des lignes. */
+    private fun updateTitles() {
+        findViewById<TextView>(R.id.bytel_color_title).text = p.bytelName
+        findViewById<TextView>(R.id.red_color_title).text = p.redName
     }
 
     private fun bindName(id: Int, initial: String, save: (String) -> Unit) {
@@ -196,6 +198,7 @@ class WidgetConfigActivity : AppCompatActivity() {
         field.addTextChangedListener(object : SimpleWatcher() {
             override fun afterTextChanged(s: Editable?) {
                 save(s?.toString() ?: "")
+                updateTitles()
                 applyChanges()
             }
         })
@@ -228,76 +231,115 @@ abstract class SimpleWatcher : TextWatcher {
     override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
 }
 
-/** Rangée de pastilles de couleur + champ #RRGGBB, synchronisés. */
-class ColorPicker(
+/**
+ * Rangée de pastilles du kit graphisme pour une ligne du widget : Système, les 6 accents, puis Perso.
+ * Perso affiche un champ #RRGGBB. Chaque pastille se touche sur toute la hauteur de la rangée (48 dp).
+ */
+class LineColorPicker(
     private val row: LinearLayout,
+    private val hexBox: View,
     private val hex: EditText,
-    initial: Int,
-    private val onPick: (Int) -> Unit,
+    initial: LineColor,
+    initialCustom: Int,
+    private val onChoice: (LineColor) -> Unit,
+    private val onCustom: (Int) -> Unit,
 ) {
-    companion object {
-        val PALETTE = listOf(
-            0xFF0090C8 to "Bleu Bouygues", 0xFFE2001A to "Rouge RED", 0xFF1E88E5 to "Bleu",
-            0xFF3949AB to "Indigo", 0xFF8E24AA to "Violet", 0xFFD81B60 to "Rose",
-            0xFFF4511E to "Orange", 0xFFFFB300 to "Ambre", 0xFF7CB342 to "Vert clair",
-            0xFF2E7D32 to "Vert", 0xFF00897B to "Turquoise", 0xFF6D4C41 to "Marron",
-            0xFF546E7A to "Gris bleu", 0xFF212121 to "Noir", 0xFFFAFAFA to "Blanc",
-        ).map { it.first.toInt() to it.second }
-
-        fun toHex(c: Int) = String.format("#%06X", c and 0xFFFFFF)
-    }
-
+    private val ctx = row.context
+    private val density = ctx.resources.displayMetrics.density
     private var current = initial
+    private var custom = initialCustom
     private var updating = false
-    private val swatches = mutableListOf<Pair<View, Int>>()
+    private val items = mutableListOf<Pair<LineColor, Pair<FrameLayout, View>>>()
+
+    private val names = mapOf(
+        LineColor.SYSTEME to KitR.string.kit_accent_systeme, LineColor.SARCELLE to KitR.string.kit_accent_sarcelle,
+        LineColor.BLEU to KitR.string.kit_accent_bleu, LineColor.PRUNE to KitR.string.kit_accent_prune,
+        LineColor.CUIVRE to KitR.string.kit_accent_cuivre, LineColor.OCRE to KitR.string.kit_accent_ocre,
+        LineColor.VERT to KitR.string.kit_accent_vert, LineColor.PERSO to KitR.string.kit_accent_perso,
+    )
 
     init {
-        val ctx = row.context
-        val d = ctx.resources.displayMetrics.density
-        val size = (36 * d).toInt()
-        val margin = (6 * d).toInt()
-        for ((color, name) in PALETTE) {
-            val v = View(ctx)
-            v.layoutParams = LinearLayout.LayoutParams(size, size).apply { setMargins(margin, margin, margin, margin) }
-            v.contentDescription = name
-            v.isClickable = true
-            v.isFocusable = true
-            v.setOnClickListener { select(color, fromHex = false) }
-            row.addView(v)
-            swatches += v to color
+        val night = (ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        for (choice in LineColor.entries) {
+            val cell = FrameLayout(ctx).apply {
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
+                isClickable = true
+                isFocusable = true
+                contentDescription = ctx.getString(names.getValue(choice))
+                setOnClickListener { pick(choice) }
+            }
+            // Le rond sélectionné reçoit un anneau à la couleur du texte
+            val ring = View(ctx).apply { layoutParams = FrameLayout.LayoutParams(dp(42), dp(42), Gravity.CENTER) }
+            cell.addView(ring)
+            val dot: View = when (choice) {
+                LineColor.SYSTEME, LineColor.PERSO -> ImageView(ctx).apply {
+                    layoutParams = FrameLayout.LayoutParams(dp(32), dp(32), Gravity.CENTER)
+                    scaleType = ImageView.ScaleType.CENTER
+                    setImageResource(if (choice == LineColor.SYSTEME) R.drawable.ic_palette else R.drawable.ic_crayon)
+                    background = GradientDrawable().apply {
+                        shape = GradientDrawable.OVAL
+                        setStroke(dp(1.5f), ctx.getColor(KitR.color.kit_texte_attenue))
+                        if (choice == LineColor.PERSO) setStroke(dp(1.5f), ctx.getColor(KitR.color.kit_texte_attenue), dp(3f).toFloat(), dp(3f).toFloat())
+                    }
+                }
+                else -> View(ctx).apply {
+                    layoutParams = FrameLayout.LayoutParams(dp(32), dp(32), Gravity.CENTER)
+                    background = GradientDrawable().apply {
+                        shape = GradientDrawable.OVAL
+                        setColor(WidgetRenderer.lineColor(ctx, choice, 0, night))
+                    }
+                }
+            }
+            cell.addView(dot)
+            ViewCompat.setAccessibilityDelegate(cell, object : AccessibilityDelegateCompat() {
+                override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    info.className = "android.widget.RadioButton"
+                    info.isCheckable = true
+                    info.isChecked = choice == current
+                }
+            })
+            row.addView(cell)
+            items += choice to (cell to ring)
         }
         hex.addTextChangedListener(object : SimpleWatcher() {
             override fun afterTextChanged(s: Editable?) {
                 if (updating) return
                 val t = s?.toString()?.trim()?.removePrefix("#") ?: return
-                if (t.length == 6) t.toLongOrNull(16)?.let { select((0xFF000000 or it).toInt(), fromHex = true) }
+                if (t.length == 6) t.toLongOrNull(16)?.let {
+                    custom = (0xFF000000 or it).toInt()
+                    onCustom(custom)
+                }
             }
         })
-        select(initial, fromHex = false, notify = false)
+        refresh()
     }
 
-    private fun select(color: Int, fromHex: Boolean, notify: Boolean = true) {
-        current = color
-        val d = row.context.resources.displayMetrics.density
-        val ring = if (isDark(row)) Color.WHITE else Color.BLACK
-        for ((v, c) in swatches) {
-            v.background = GradientDrawable().apply {
+    private fun pick(choice: LineColor) {
+        current = choice
+        refresh()
+        onChoice(choice)
+    }
+
+    private fun refresh() {
+        val ringColor = ctx.getColor(KitR.color.kit_texte)
+        for ((choice, views) in items) {
+            val (cell, ring) = views
+            val selected = choice == current
+            ring.background = if (selected) GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
-                setColor(c)
-                if (c == color) setStroke((3 * d).toInt(), ring)
-                else setStroke((1 * d).toInt(), 0x33000000)
-            }
-            v.isSelected = c == color
+                setStroke(dp(2f), ringColor)
+            } else null
+            cell.isSelected = selected
         }
-        if (!fromHex) {
+        hexBox.visibility = if (current == LineColor.PERSO) View.VISIBLE else View.GONE
+        if (current == LineColor.PERSO) {
             updating = true
-            hex.setText(toHex(color))
+            hex.setText(String.format("#%06X", custom and 0xFFFFFF))
             updating = false
         }
-        if (notify) onPick(color)
     }
 
-    private fun isDark(v: View) =
-        (v.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
-            android.content.res.Configuration.UI_MODE_NIGHT_YES
+    private fun dp(v: Int) = (v * density).toInt()
+    private fun dp(v: Float) = (v * density).toInt()
 }

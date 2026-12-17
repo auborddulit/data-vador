@@ -50,8 +50,10 @@ reconnexion nécessaire.
   aussi la date de renouvellement et l'heure de mise à jour.
 - Toucher le widget : actualiser tout de suite. Toucher un nom d'opérateur : ouvrir l'app.
 - Appui long → réglages (Android 12+), ou bouton **Apparence** dans l'app :
-  couleurs (opérateurs, Material You ou une couleur perso par ligne), noms affichés,
-  transparence du fond, chiffres (utilisé / restant / %), fréquence d'actualisation (30 min à 6 h).
+  chiffres (utilisé / restant / %), deuxième nombre, temps écoulé ; fond opaque, semi-transparent
+  ou transparent ; une couleur par ligne (couleur du téléphone, une des 6 couleurs du
+  [kit graphisme](https://github.com/auborddulit/kit-graphisme-app) ou une couleur perso, la même
+  pour les deux lignes si on veut) ; noms affichés et fréquence d'actualisation (30 min à 6 h).
 - Deuxième nombre à droite, au choix : **marge** estimée au renouvellement (par défaut ; en Go
   ou en % selon le format, en rouge si négative = dépassement prévu), Go par jour, J-x ou rien.
   L'estimation mélange le rythme régulier du forfait (début de mois) et votre rythme réel (fin de mois).

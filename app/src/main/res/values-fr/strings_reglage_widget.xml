@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran de réglage du widget, en français (tutoiement). Les textes communs (kit_…) viennent du kit graphisme. -->
+<resources>
+    <string name="rw_titre">Widget Conso 4G</string>
+    <string name="rw_section_contenu">Contenu</string>
+    <string name="rw_chiffres">Chiffres</string>
+    <string name="rw_chiffres_utilise">Utilisé</string>
+    <string name="rw_chiffres_restant">Restant</string>
+    <string name="rw_chiffres_pourcent" formatted="false">%</string>
+
+    <string name="rw_deuxieme">Deuxième nombre</string>
+    <string name="rw_deuxieme_marge">Marge</string>
+    <string name="rw_deuxieme_jour">Go par jour</string>
+    <string name="rw_deuxieme_jours">Jours restants</string>
+    <string name="rw_aucun">Aucun</string>
+    <string name="rw_deuxieme_marge_aide" formatted="false">Ce qu\'il te resterait au renouvellement à ce rythme (en Go, ou en %\u00A0si les chiffres sont en %). Négatif et en rouge\u00A0: dépassement prévu.</string>
+    <string name="rw_deuxieme_jour_aide">Ce que tu peux consommer chaque jour jusqu\'au renouvellement.</string>
+    <string name="rw_deuxieme_jours_aide">Le nombre de jours avant le renouvellement.</string>
+    <string name="rw_deuxieme_aucun_aide">Pas de deuxième nombre.</string>
+
+    <string name="rw_temps">Temps écoulé</string>
+    <string name="rw_temps_repere">Repère</string>
+    <string name="rw_temps_barre">Barre</string>
+    <string name="rw_temps_teinte">Teinte</string>
+    <string name="rw_temps_repere_aide">Un trait marque la date du jour dans la barre\u00A0: si ta conso le dépasse, tu consommes plus vite que le mois.</string>
+    <string name="rw_temps_barre_aide">Une fine barre sous chaque barre de conso montre la part du mois écoulée.</string>
+    <string name="rw_temps_teinte_aide">La partie claire de chaque barre montre le temps écoulé du forfait.</string>
+    <string name="rw_temps_aucun_aide">Pas d\'indication du temps écoulé.</string>
+
+    <string name="rw_couleur_hex">Code couleur (#RRGGBB)</string>
+
+    <string name="rw_section_noms">Noms et actualisation</string>
+    <string name="rw_nom_bytel">Nom affiché (ligne Bouygues)</string>
+    <string name="rw_nom_red">Nom affiché (ligne RED)</string>
+    <string name="rw_actualisation">Actualisation automatique</string>
+    <string name="rw_actualisation_30">Toutes les 30\u00A0min</string>
+    <string name="rw_actualisation_60">Toutes les heures</string>
+    <string name="rw_actualisation_180">Toutes les 3\u00A0h</string>
+    <string name="rw_actualisation_360">Toutes les 6\u00A0h</string>
+    <string name="rw_actualisation_aide">Android peut décaler un peu l\'actualisation pour économiser la batterie.</string>
+
+    <string name="rw_enregistrer">Enregistrer</string>
+</resources>

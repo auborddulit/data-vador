@@ -1,15 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="w_bg">#FF1B222C</color>
-    <color name="w_text">#FFFFFFFF</color>
-    <color name="w_text_secondary">#B3FFFFFF</color>
-    <color name="w_bytel">#FF33B8E6</color>
-    <color name="w_red">#FFFF5A6A</color>
-    <color name="w_bytel_soft">#5933B8E6</color>
-    <color name="w_red_soft">#59FF5A6A</color>
-    <color name="w_track">#33FFFFFF</color>
-    <color name="w_error">#FFFFB4AB</color>
+    <!-- Les couleurs du widget (w_…) suivent le kit graphisme, déjà prévu pour le thème sombre. -->
 
+    <!-- Écrans de l'app (repris à l'étape 2 du kit graphisme) -->
     <color name="seed_primary">#FF7FD0FF</color>
     <color name="bytel_brand">#FF33B8E6</color>
     <color name="red_brand">#FFFF5A6A</color>

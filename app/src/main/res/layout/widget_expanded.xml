@@ -44,7 +44,7 @@
             android:maxWidth="130dp"
             android:paddingEnd="@dimen/w_text_gap"
             android:text="Bouygues"
-            android:textColor="@color/w_bytel"
+            android:textColor="@color/w_text"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -154,7 +154,7 @@
             android:maxWidth="130dp"
             android:paddingEnd="@dimen/w_text_gap"
             android:text="RED"
-            android:textColor="@color/w_red"
+            android:textColor="@color/w_text"
             android:textSize="13sp"
             android:textStyle="bold" />
 

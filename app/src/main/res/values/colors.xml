@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Couleurs par défaut du widget (mode "couleurs des opérateurs", thème clair).
-         Le code les réapplique selon les réglages ; elles servent à l'aperçu du sélecteur de widgets. -->
-    <color name="w_bg">#FFF7F9FC</color>
-    <color name="w_text">#FF1A1C1E</color>
-    <color name="w_text_secondary">#FF5C6168</color>
-    <color name="w_bytel">#FF0090C8</color>
-    <color name="w_red">#FFE2001A</color>
-    <color name="w_bytel_soft">#590090C8</color>
-    <color name="w_red_soft">#59E2001A</color>
-    <color name="w_track">#26808890</color>
-    <color name="w_error">#FFB3261E</color>
+    <!-- Couleurs du widget : celles du kit graphisme (kit-base), qui changent seules en thème sombre.
+         Le code les réapplique selon les réglages ; elles servent à l'aperçu du sélecteur de widgets
+         et aux barres avant Android 12 (couleurs par défaut des lignes : Sarcelle et Cuivre). -->
+    <color name="w_bg">@color/kit_carte</color>
+    <color name="w_text">@color/kit_texte</color>
+    <color name="w_text_secondary">@color/kit_texte_secondaire</color>
+    <color name="w_bytel">@color/kit_sarcelle</color>
+    <color name="w_red">@color/kit_cuivre</color>
+    <color name="w_bytel_soft">@color/kit_sarcelle_doux</color>
+    <color name="w_red_soft">@color/kit_cuivre_doux</color>
+    <color name="w_track">@color/kit_separateur</color>
+    <color name="w_error">@color/kit_erreur</color>
 
+    <!-- Écrans de l'app (repris à l'étape 2 du kit graphisme) -->
     <color name="seed_primary">#FF00658A</color>
     <color name="bytel_brand">#FF0090C8</color>
     <color name="red_brand">#FFE2001A</color>
