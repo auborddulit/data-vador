@@ -1,6 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Textes de l'app (anglais, langue par défaut). Le français est dans values-fr. Textes communs : kit_… (kit graphisme). -->
 <resources>
-    <string name="app_name">Conso 4G</string>
-    <string name="widget_name">Conso data Bouygues / RED</string>
-    <string name="widget_description">Deux barres : conso data Bouygues et RED by SFR</string>
+    <string name="app_name" translatable="false">Conso 4G</string>
+    <string name="nom_debut" translatable="false">Conso </string>
+    <string name="nom_fin" translatable="false">4G</string>
+    <string name="bytel_nom" translatable="false">Bouygues Telecom</string>
+    <string name="red_nom" translatable="false">RED by SFR</string>
+    <string name="langue_fr" translatable="false">Français</string>
+    <string name="langue_en" translatable="false">English</string>
+    <string name="widget_name">Bouygues / RED data usage</string>
+    <string name="widget_description">Two bars: Bouygues and RED by SFR data usage</string>
+    <string name="accueil_actualiser">Refresh</string>
+    <string name="etat_connecte">Connected</string>
+    <string name="etat_non_connecte">Not connected</string>
+    <string name="etat_ligne">%1$s · line %2$s</string>
+    <string name="carte_sur">of %1$s GB</string>
+    <string name="carte_valeur">%1$s GB</string>
+    <string name="carte_marge">Expected margin at renewal</string>
+    <string name="carte_renouvellement">Renews on %1$s (D-%2$d)</string>
+    <string name="carte_renouvellement_simple">Renews on %1$s</string>
+    <string name="carte_pas_de_donnees">No data yet</string>
+    <string name="carte_connecter">Connect this line</string>
+    <string name="maj_aujourdhui">Updated at %1$s</string>
+    <string name="maj_date">Updated on %1$s at %2$s</string>
+    <string name="actualisation_en_cours">Refreshing…</string>
+    <string name="widget_absent_titre">No widget on your home screen yet</string>
+    <string name="widget_absent_texte">Add it to see your usage at a glance.</string>
+    <string name="widget_ajout_impossible">Your home screen can’t add it directly: long-press it, then Widgets.</string>
+    <string name="reglages_lignes">Lines</string>
+    <string name="reglages_alertes">Alerts</string>
+    <string name="alerte_seuils" formatted="false">80 % and 95 % of the plan</string>
+    <string name="alerte_seuils_aide">At most one notification per month</string>
+    <string name="alerte_rythme">Usage faster than the month</string>
+    <string name="alerte_rythme_aide">5 points ahead or more</string>
+    <string name="alerte_connexion">Reconnection needed</string>
+    <string name="alerte_connexion_aide">When a carrier asks you to sign in again</string>
+    <string name="alertes_aucune">No alert turned on.</string>
+    <string name="alertes_ok">At most one notification per alert and per month.</string>
+    <string name="alertes_bloquees">Notifications are off for Conso 4G: touch here to allow them.</string>
+    <string name="reglages_actualisation">Refresh</string>
+    <string name="reglages_widget">Widget</string>
+    <string name="reglage_widget">Widget settings</string>
+    <string name="reglage_widget_aide">Touch the widget to refresh it, a line name to open the app, and long-press it to change its look.</string>
+    <string name="diagnostic">Diagnostics</string>
+    <string name="pied_version">Conso 4G %1$s · GPL-3.0</string>
+    <string name="ligne_section">Line</string>
+    <string name="ligne_nom">Name shown in the widget</string>
+    <string name="ligne_forfait">Plan in GB (if the carrier doesn’t give it)</string>
+    <string name="ligne_numero_bytel">Line number (optional, if you have several)</string>
+    <string name="ligne_numero_red">RED line number (06…)</string>
+    <string name="connexion_section">Connection</string>
+    <string name="bytel_connecte">Connected to Bouygues. Only the session is kept on the phone.</string>
+    <string name="bytel_non_connecte">Not connected. Sign in on the Bouygues page: the app only keeps the session.</string>
+    <string name="se_connecter">Connect</string>
+    <string name="se_reconnecter">Reconnect</string>
+    <string name="se_deconnecter">Sign out</string>
+    <string name="deconnexion_titre">Sign out of %1$s?</string>
+    <string name="deconnexion_texte">You’ll need to sign in again to see this line’s usage.</string>
+    <string name="deconnecte">Signed out of %1$s</string>
+    <string name="red_identifiant">RED login (e-mail or line number)</string>
+    <string name="red_mdp">Password</string>
+    <string name="red_mdp_enregistre">Password (saved)</string>
+    <string name="red_aide">The password is encrypted on the phone and only sent to SFR.</string>
+    <string name="enregistrer_tester">Save and test</string>
+    <string name="test_en_cours">Testing…</string>
+    <string name="test_ok">It works: usage read.</string>
+    <string name="test_erreur">It didn’t work: %1$s</string>
+    <string name="diag_aide">If a bar stays empty or in error, copy or share the diagnostics (passwords and tokens are hidden).</string>
+    <string name="copier">Copy</string>
+    <string name="partager">Share</string>
+    <string name="effacer">Clear</string>
+    <string name="diag_copie">Diagnostics copied</string>
+    <string name="diag_partager">Share the diagnostics</string>
+    <string name="diag_sujet">Conso 4G diagnostics</string>
+    <string name="diag_effacer_titre">Clear the diagnostics?</string>
+    <string name="diag_effacer_texte">The log and the last replies from the carriers will be deleted.</string>
+    <string name="signature">Data, at a glance.</string>
+    <string name="envoi_bytel">bouyguestelecom.fr · to sign in and read your usage.</string>
+    <string name="envoi_red">sfr.fr · your login and password, to read your usage.</string>
+    <string name="envoi_rien_dautre">Nothing else: no account, no tracking, no ads.</string>
+    <string name="non_officielle">Unofficial app, not affiliated with Bouygues Telecom or SFR.</string>
+    <string name="bytel_titre">Bouygues sign-in</string>
+    <string name="fermer">Close</string>
+    <string name="bytel_ok">Connected to Bouygues</string>
+    <string name="w_a_connecter">Connect</string>
+    <string name="w_a_reconnecter">Reconnect</string>
+    <string name="w_renouv">Renews %1$s</string>
+    <string name="w_maj">updated %1$s</string>
+    <string name="w_ouvrir_app">Open the app to set it up</string>
 </resources>

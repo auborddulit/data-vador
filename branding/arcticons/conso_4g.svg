@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Conso 4G, style Arcticons : quatre barres de réseau qui montent, posées sur une ligne -->
+  <path d="M14.5 34.5v-6"/>
+  <path d="M20.5 34.5v-11"/>
+  <path d="M26.5 34.5v-16"/>
+  <path d="M32.5 34.5v-21"/>
+  <path d="M10.5 38.5h27"/>
+</svg>

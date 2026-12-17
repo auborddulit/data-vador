@@ -15,9 +15,9 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:navigationContentDescription="Fermer"
+            app:navigationContentDescription="@string/fermer"
             app:navigationIcon="@drawable/ic_close"
-            app:title="Connexion Bouygues" />
+            app:title="@string/bytel_titre" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/progress"

@@ -36,6 +36,15 @@ enum class LineColor(val key: String) {
     }
 }
 
+/** Thème de l'app (règle commune du kit graphisme) : Système · Clair · Sombre. */
+enum class AppTheme(val key: String) {
+    SYSTEME("systeme"), CLAIR("clair"), SOMBRE("sombre");
+
+    companion object {
+        fun fromKey(key: String?): AppTheme = entries.firstOrNull { it.key == key } ?: SYSTEME
+    }
+}
+
 /** Fond du widget (règle commune du kit graphisme). */
 enum class WidgetBackground(val key: String) {
     OPAQUE("opaque"), SEMI("semi"), TRANSPARENT("transparent");
@@ -258,6 +267,16 @@ class Prefs(context: Context) {
     var refreshMinutes: Int
         get() = sp.getInt("refresh_min", 60)
         set(v) = sp.edit().putInt("refresh_min", v).apply()
+
+    // --- Apparence de l'app (kit graphisme) ---
+    /** Thème de l'app : AppTheme.SYSTEME suit le téléphone. */
+    var appTheme: AppTheme
+        get() = AppTheme.fromKey(sp.getString("app_theme", null))
+        set(v) = putStr("app_theme", v.key)
+    /** Couleur d'accent de l'app : Système = couleur principale du téléphone. */
+    var appAccent: LineColor
+        get() = LineColor.fromKey(sp.getString("app_accent", null))?.takeIf { it != LineColor.PERSO } ?: LineColor.SYSTEME
+        set(v) = putStr("app_accent", v.key)
 
     // --- Alertes ---
     var alertThresholds: Boolean

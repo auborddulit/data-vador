@@ -42,7 +42,7 @@ object Alerts {
         if (r.needsLogin) {
             val key = "${op.key}_login"
             if (s.login && key !in sent) {
-                out += Alert(key, Kind.LOGIN, "$name : reconnexion nécessaire", "Touchez pour vous reconnecter dans Conso 4G.")
+                out += Alert(key, Kind.LOGIN, "$name : reconnexion nécessaire", "Touche pour te reconnecter dans Conso 4G.")
             }
             return out
         }

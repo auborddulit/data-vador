@@ -33,7 +33,7 @@ import io.github.auborddulit.kit.base.R as KitR
  * S'ouvre depuis l'app, à l'ajout du widget (Android < 12) ou par appui long sur le widget (Android 12+).
  * Chaque changement s'applique tout de suite au widget et à l'aperçu.
  */
-class WidgetConfigActivity : AppCompatActivity() {
+class WidgetConfigActivity : KitActivity() {
     private lateinit var p: Prefs
     private lateinit var preview: FrameLayout
     private lateinit var bytelPicker: LineColorPicker
@@ -138,19 +138,6 @@ class WidgetConfigActivity : AppCompatActivity() {
             else KitR.string.kit_accent_aide_sans_systeme
         )
 
-        // --- Noms et actualisation
-        bindName(R.id.bytel_name_input, p.bytelName.takeIf { it != "Bouygues" } ?: "") { p.bytelName = it }
-        bindName(R.id.red_name_input, p.redName.takeIf { it != "RED" } ?: "") { p.redName = it }
-        val refreshes = listOf(
-            Choice(30, R.string.rw_actualisation_30), Choice(60, R.string.rw_actualisation_60),
-            Choice(180, R.string.rw_actualisation_180), Choice(360, R.string.rw_actualisation_360),
-        )
-        bindChoiceRow(R.id.row_refresh, R.id.refresh_value, null, R.string.rw_actualisation, refreshes,
-            current = { p.refreshMinutes }) {
-            p.refreshMinutes = it
-            RefreshWorker.schedule(this)
-        }
-
         updateTitles()
         renderPreview()
     }
@@ -186,22 +173,16 @@ class WidgetConfigActivity : AppCompatActivity() {
         }
     }
 
-    /** Les titres des rangées de couleurs suivent les noms affichés des lignes. */
+    override fun onResume() {
+        super.onResume()
+        updateTitles()
+        renderPreview()
+    }
+
+    /** Les titres des rangées de couleurs suivent les noms affichés des lignes (réglés dans les réglages de l'app). */
     private fun updateTitles() {
         findViewById<TextView>(R.id.bytel_color_title).text = p.bytelName
         findViewById<TextView>(R.id.red_color_title).text = p.redName
-    }
-
-    private fun bindName(id: Int, initial: String, save: (String) -> Unit) {
-        val field = findViewById<EditText>(id)
-        field.setText(initial)
-        field.addTextChangedListener(object : SimpleWatcher() {
-            override fun afterTextChanged(s: Editable?) {
-                save(s?.toString() ?: "")
-                updateTitles()
-                applyChanges()
-            }
-        })
     }
 
     private fun applyChanges() {
@@ -237,12 +218,14 @@ abstract class SimpleWatcher : TextWatcher {
  */
 class LineColorPicker(
     private val row: LinearLayout,
-    private val hexBox: View,
-    private val hex: EditText,
+    private val hexBox: View?,
+    private val hex: EditText?,
     initial: LineColor,
     initialCustom: Int,
     private val onChoice: (LineColor) -> Unit,
-    private val onCustom: (Int) -> Unit,
+    private val onCustom: (Int) -> Unit = {},
+    /** Choix proposés : tous, ou sans Perso pour la couleur d'accent de l'app. */
+    private val choices: List<LineColor> = LineColor.entries,
 ) {
     private val ctx = row.context
     private val density = ctx.resources.displayMetrics.density
@@ -260,7 +243,7 @@ class LineColorPicker(
 
     init {
         val night = (ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        for (choice in LineColor.entries) {
+        for (choice in choices) {
             val cell = FrameLayout(ctx).apply {
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
                 isClickable = true
@@ -302,7 +285,7 @@ class LineColorPicker(
             row.addView(cell)
             items += choice to (cell to ring)
         }
-        hex.addTextChangedListener(object : SimpleWatcher() {
+        hex?.addTextChangedListener(object : SimpleWatcher() {
             override fun afterTextChanged(s: Editable?) {
                 if (updating) return
                 val t = s?.toString()?.trim()?.removePrefix("#") ?: return
@@ -332,8 +315,8 @@ class LineColorPicker(
             } else null
             cell.isSelected = selected
         }
-        hexBox.visibility = if (current == LineColor.PERSO) View.VISIBLE else View.GONE
-        if (current == LineColor.PERSO) {
+        hexBox?.visibility = if (current == LineColor.PERSO) View.VISIBLE else View.GONE
+        if (current == LineColor.PERSO && hex != null) {
             updating = true
             hex.setText(String.format("#%06X", custom and 0xFFFFFF))
             updating = false

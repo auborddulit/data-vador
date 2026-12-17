@@ -10,6 +10,7 @@
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:theme="@style/AppTheme">
 
         <activity
@@ -22,16 +23,21 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".ReglagesActivity" android:exported="false" />
+        <activity android:name=".LigneActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".DiagnosticActivity" android:exported="false" />
+        <activity android:name=".AProposActivity" android:exported="false" />
+
         <activity
             android:name=".BytelLoginActivity"
             android:exported="false"
-            android:label="Connexion Bouygues" />
+            android:label="@string/bytel_titre" />
 
         <!-- Réglages du widget : ouvert à l'ajout du widget (Android < 12) et par appui long -->
         <activity
             android:name=".WidgetConfigActivity"
             android:exported="true"
-            android:label="Apparence du widget"
+            android:label="@string/rw_titre"
             android:taskAffinity="">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
@@ -49,5 +55,14 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_info" />
         </receiver>
+        <!-- Langue choisie dans les réglages, gardée aussi avant Android 13 (AppCompat) -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
     </application>
 </manifest>

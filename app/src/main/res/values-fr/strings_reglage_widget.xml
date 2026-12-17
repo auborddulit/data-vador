@@ -29,9 +29,6 @@
 
     <string name="rw_couleur_hex">Code couleur (#RRGGBB)</string>
 
-    <string name="rw_section_noms">Noms et actualisation</string>
-    <string name="rw_nom_bytel">Nom affiché (ligne Bouygues)</string>
-    <string name="rw_nom_red">Nom affiché (ligne RED)</string>
     <string name="rw_actualisation">Actualisation automatique</string>
     <string name="rw_actualisation_30">Toutes les 30\u00A0min</string>
     <string name="rw_actualisation_60">Toutes les heures</string>
