@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Widget settings screen (English, default). French: values-fr. Common texts (kit_…) come from the design kit. -->
 <resources>
-    <string name="rw_titre">Conso 4G widget</string>
+    <string name="rw_titre">Data Vador widget</string>
     <string name="rw_section_contenu">Content</string>
     <string name="rw_chiffres">Numbers</string>
     <string name="rw_chiffres_utilise">Used</string>

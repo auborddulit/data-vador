@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Textes de l'app (anglais, langue par défaut). Le français est dans values-fr. Textes communs : kit_… (kit graphisme). -->
 <resources>
-    <string name="app_name" translatable="false">Conso 4G</string>
-    <string name="nom_debut" translatable="false">Conso </string>
-    <string name="nom_fin" translatable="false">4G</string>
+    <string name="app_name" translatable="false">Data Vador</string>
+    <string name="nom_debut" translatable="false">Data </string>
+    <string name="nom_fin" translatable="false">Vador</string>
     <string name="bytel_nom" translatable="false">Bouygues Telecom</string>
     <string name="red_nom" translatable="false">RED by SFR</string>
     <string name="langue_fr" translatable="false">Français</string>
@@ -37,13 +37,13 @@
     <string name="alerte_connexion_aide">When a carrier asks you to sign in again</string>
     <string name="alertes_aucune">No alert turned on.</string>
     <string name="alertes_ok">At most one notification per alert and per month.</string>
-    <string name="alertes_bloquees">Notifications are off for Conso 4G: touch here to allow them.</string>
+    <string name="alertes_bloquees">Notifications are off for Data Vador: touch here to allow them.</string>
     <string name="reglages_actualisation">Refresh</string>
     <string name="reglages_widget">Widget</string>
     <string name="reglage_widget">Widget settings</string>
     <string name="reglage_widget_aide">Touch the widget to refresh it, a line name to open the app, and long-press it to change its look.</string>
     <string name="diagnostic">Diagnostics</string>
-    <string name="pied_version">Conso 4G %1$s · GPL-3.0</string>
+    <string name="pied_version">Data Vador %1$s · GPL-3.0</string>
     <string name="ligne_section">Line</string>
     <string name="ligne_nom">Name shown in the widget</string>
     <string name="ligne_forfait">Plan in GB (if the carrier doesn’t give it)</string>
@@ -72,10 +72,10 @@
     <string name="effacer">Clear</string>
     <string name="diag_copie">Diagnostics copied</string>
     <string name="diag_partager">Share the diagnostics</string>
-    <string name="diag_sujet">Conso 4G diagnostics</string>
+    <string name="diag_sujet">Data Vador diagnostics</string>
     <string name="diag_effacer_titre">Clear the diagnostics?</string>
     <string name="diag_effacer_texte">The log and the last replies from the carriers will be deleted.</string>
-    <string name="signature">Data, at a glance.</string>
+    <string name="signature">I am your data plan.</string>
     <string name="envoi_bytel">bouyguestelecom.fr · to sign in and read your usage.</string>
     <string name="envoi_red">sfr.fr · your login and password, to read your usage.</string>
     <string name="envoi_rien_dautre">Nothing else: no account, no tracking, no ads.</string>
