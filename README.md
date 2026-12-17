@@ -1,8 +1,10 @@
 <img src="branding/arcticons/apercu.png" alt="" width="96" align="right">
 
-# Conso 4G — widget Android Bouygues + RED by SFR
+# Data Vador — widget Android Bouygues + RED by SFR
 
-*La data, à l'œil.*
+*Je suis ton forfait.* — *I am your data plan.*
+
+(Anciennement « Conso 4G ».)
 
 > **Application non officielle.** Elle n'est ni affiliée, ni approuvée, ni soutenue par
 > Bouygues Telecom ou SFR / RED by SFR. Ces noms sont des marques de leurs propriétaires.
@@ -20,7 +22,7 @@ accueil avec les deux lignes, réglages derrière la ⚙, en français et en ang
 
 1. Sur le téléphone, ouvrir la page **[Releases → latest](../../releases/tag/latest)** et toucher `ConsoWidget.apk`.
 2. Autoriser l'installation depuis le navigateur si Android le demande.
-3. Ouvrir l'app **Conso 4G**, toucher la ⚙ puis chaque ligne pour la configurer (voir ci-dessous).
+3. Ouvrir l'app **Data Vador**, toucher la ⚙ puis chaque ligne pour la configurer (voir ci-dessous).
 4. Appui long sur l'écran d'accueil → **Widgets** → **Conso data Bouygues / RED**.
 
 Chaque push sur `main` recompile l'APK (GitHub Actions), publie une version numérotée

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Écran de réglage du widget, en français (tutoiement). Les textes communs (kit_…) viennent du kit graphisme. -->
 <resources>
-    <string name="rw_titre">Widget Conso 4G</string>
+    <string name="rw_titre">Widget Data Vador</string>
     <string name="rw_section_contenu">Contenu</string>
     <string name="rw_chiffres">Chiffres</string>
     <string name="rw_chiffres_utilise">Utilisé</string>

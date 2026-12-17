@@ -71,11 +71,11 @@ jobs:
 
           # Version numérotée (conservée, pour pouvoir revenir en arrière)
           gh release create "$VERSION" ConsoWidget.apk \
-            --target "${GITHUB_SHA}" --title "Conso 4G ${VERSION}" \
+            --target "${GITHUB_SHA}" --title "Data Vador ${VERSION}" \
             --notes-file notes.md --latest=false
 
           # Lien fixe "latest" (toujours la dernière version)
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest ConsoWidget.apk \
-            --target "${GITHUB_SHA}" --title "Conso 4G — dernière version (${VERSION})" \
+            --target "${GITHUB_SHA}" --title "Data Vador — dernière version (${VERSION})" \
             --notes-file notes.md --latest

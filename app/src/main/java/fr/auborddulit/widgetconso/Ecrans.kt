@@ -29,7 +29,7 @@ private class PoliceSpan(private val police: Typeface) : MetricAffectingSpan() {
     }
 }
 
-/** Nom de l'app en Outfit : « Conso » fin et gris, « 4G » gras et couleur d'accent. */
+/** Nom de l'app en Outfit : « Data » fin et gris, « Vador » gras et couleur d'accent. */
 fun TextView.nomDeLApp() {
     val fin = ResourcesCompat.getFont(context, KitR.font.kit_outfit_light)
     val gras = ResourcesCompat.getFont(context, KitR.font.kit_outfit_bold)
