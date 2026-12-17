@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône au trait de Conso 4G (même dessin que branding/arcticons/conso_4g.svg). Couleur : celle du texte. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp" android:height="40dp" android:viewportWidth="48" android:viewportHeight="48"
+    android:tint="@color/kit_texte">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.4" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M14.5 34.5v-6M20.5 34.5v-11M26.5 34.5v-16M32.5 34.5v-21M10.5 38.5h27" />
+</vector>

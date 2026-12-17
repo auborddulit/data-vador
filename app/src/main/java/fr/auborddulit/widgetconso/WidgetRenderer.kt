@@ -215,8 +215,8 @@ object WidgetRenderer {
             val days = r?.daysLeft()
 
             var value = when {
-                err != null && isLoginError(err) && used == null -> "À connecter"
-                err != null && isLoginError(err) -> "À reconnecter"
+                err != null && isLoginError(err) && used == null -> ctx.getString(R.string.w_a_connecter)
+                err != null && isLoginError(err) -> ctx.getString(R.string.w_a_reconnecter)
                 else -> valueText(used, total, p.widgetFormat)
             }
             if (refreshing) value = "⟳ $value"
@@ -252,12 +252,12 @@ object WidgetRenderer {
                 val info = when {
                     err != null -> err
                     r != null && r.updatedAt > 0 -> buildString {
-                        r.resetDate?.let { append("Renouv. le $it") }
+                        r.resetDate?.let { append(ctx.getString(R.string.w_renouv, it)) }
                         if (days != null) append(" (J-$days)")
                         if (r.resetDate != null || days != null) append(" · ")
-                        append("màj ${time(r.updatedAt)}")
+                        append(ctx.getString(R.string.w_maj, time(r.updatedAt)))
                     }
-                    else -> "Ouvre l'app pour la configurer"
+                    else -> ctx.getString(R.string.w_ouvrir_app)
                 }
                 v.setTextViewText(infoId, info)
                 color(infoId, "setTextColor") { if (err != null) it.error else it.textSecondary }

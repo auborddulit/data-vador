@@ -9,7 +9,6 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.appbar.MaterialToolbar
@@ -21,7 +20,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * On capte le jeton soit dans l'URL de redirection, soit dans l'en-tête
  * "Authorization: Bearer" des appels faits par l'espace client.
  */
-class BytelLoginActivity : AppCompatActivity() {
+class BytelLoginActivity : KitActivity() {
     private val done = AtomicBoolean(false)
     private lateinit var prefs: Prefs
 
@@ -93,7 +92,6 @@ class BytelLoginActivity : AppCompatActivity() {
         prefs.log(Operator.BYTEL, "Connexion réussie (identifiant client ${if (t.sub != null) "trouvé" else "à récupérer"})")
         CookieManager.getInstance().flush()
         runOnUiThread {
-            Toast.makeText(this, "Connecté à Bouygues", Toast.LENGTH_SHORT).show()
             setResult(RESULT_OK)
             finish()
         }

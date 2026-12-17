@@ -1,8 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Material 3, clair/sombre automatique ; couleurs du téléphone appliquées par App (DynamicColors). -->
+    <!-- Material 3 aux couleurs du kit graphisme : fonds blanc et noir purs, cartes grises.
+         La couleur d'accent est ajoutée par une surcouche (themes_accents.xml) choisie dans les réglages. -->
     <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/seed_primary</item>
+        <item name="android:colorBackground">@color/kit_fond</item>
+        <item name="android:windowBackground">@color/kit_fond</item>
+        <item name="colorSurface">@color/kit_fond</item>
+        <item name="colorOnSurface">@color/kit_texte</item>
+        <item name="colorOnBackground">@color/kit_texte</item>
+        <item name="colorOnSurfaceVariant">@color/kit_texte_secondaire</item>
+        <item name="colorSurfaceVariant">@color/kit_carte</item>
+        <item name="colorSurfaceContainerLowest">@color/kit_fond</item>
+        <item name="colorSurfaceContainerLow">@color/kit_carte</item>
+        <item name="colorSurfaceContainer">@color/kit_carte</item>
+        <item name="colorSurfaceContainerHigh">@color/kit_carte</item>
+        <item name="colorSurfaceContainerHighest">@color/kit_carte</item>
+        <item name="colorOutline">@color/kit_texte_attenue</item>
+        <item name="colorOutlineVariant">@color/kit_separateur</item>
+        <item name="colorError">@color/kit_erreur</item>
+        <item name="colorOnError">@color/kit_fond</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <!-- Accent par défaut (Sarcelle) : remplacé par la surcouche choisie -->
+        <item name="colorPrimary">@color/kit_sarcelle</item>
+        <item name="colorOnPrimary">@color/kit_sarcelle_sur_accent</item>
+        <item name="colorPrimaryContainer">@color/kit_sarcelle_doux</item>
+        <item name="colorOnPrimaryContainer">@color/kit_sarcelle_texte_doux</item>
+        <item name="colorSecondary">@color/kit_sarcelle</item>
+        <item name="colorOnSecondary">@color/kit_sarcelle_sur_accent</item>
+        <item name="colorSecondaryContainer">@color/kit_sarcelle_doux</item>
+        <item name="colorOnSecondaryContainer">@color/kit_sarcelle_texte_doux</item>
+        <item name="colorTertiary">@color/kit_sarcelle</item>
+        <item name="colorOnTertiary">@color/kit_sarcelle_sur_accent</item>
+        <item name="colorTertiaryContainer">@color/kit_sarcelle_doux</item>
+        <item name="colorOnTertiaryContainer">@color/kit_sarcelle_texte_doux</item>
     </style>
 
     <style name="SectionTitle" parent="TextAppearance.Material3.TitleMedium" />

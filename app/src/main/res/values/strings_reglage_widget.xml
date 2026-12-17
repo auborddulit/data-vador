@@ -29,9 +29,6 @@
 
     <string name="rw_couleur_hex">Color code (#RRGGBB)</string>
 
-    <string name="rw_section_noms">Names and refresh</string>
-    <string name="rw_nom_bytel">Name shown (Bouygues line)</string>
-    <string name="rw_nom_red">Name shown (RED line)</string>
     <string name="rw_actualisation">Automatic refresh</string>
     <string name="rw_actualisation_30">Every 30 min</string>
     <string name="rw_actualisation_60">Every hour</string>
