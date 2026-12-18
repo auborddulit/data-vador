@@ -20,7 +20,7 @@ accueil avec les deux lignes, réglages derrière la ⚙, en français et en ang
 
 ## Installer
 
-1. Sur le téléphone, ouvrir la page **[Releases → latest](../../releases/tag/latest)** et toucher `ConsoWidget.apk`.
+1. Sur le téléphone, ouvrir la page **[Releases → latest](../../releases/tag/latest)** et toucher `DataVador.apk`.
 2. Autoriser l'installation depuis le navigateur si Android le demande.
 3. Ouvrir l'app **Data Vador**, toucher la ⚙ puis chaque ligne pour la configurer (voir ci-dessous).
 4. Appui long sur l'écran d'accueil → **Widgets** → **Conso data Bouygues / RED**.
