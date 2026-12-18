@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Conso 4G, style Arcticons : quatre barres de réseau qui montent, posées sur une ligne -->
-  <path d="M14.5 34.5v-6"/>
-  <path d="M20.5 34.5v-11"/>
-  <path d="M26.5 34.5v-16"/>
-  <path d="M32.5 34.5v-21"/>
-  <path d="M10.5 38.5h27"/>
+  <!-- Data Vador, style Arcticons : deux faisceaux qui se croisent ; le second passe sous le premier -->
+  <path d="M13.393 31.071L31.071 13.393A2.5 2.5 0 0 1 34.607 16.929L16.929 34.607A2.5 2.5 0 0 1 13.393 31.071Z"/>
+  <path d="M23.293 19.757L16.929 13.393A2.5 2.5 0 0 0 13.393 16.929L19.757 23.293"/>
+  <path d="M28.243 24.707L34.607 31.071A2.5 2.5 0 0 1 31.071 34.607L24.707 28.243"/>
 </svg>
