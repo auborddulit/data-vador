@@ -1,19 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icône de Data Vador : deux faisceaux lumineux qui se croisent, blanc dessous, sarcelle dessus,
-     sur fond sombre (zone utile 66x66 au centre de 108x108). Couleurs fixes, quel que soit l'accent choisi. -->
+<!-- Fabriqué par kit-graphisme-app/outils/icones.py : ne pas modifier à la main. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- faisceau blanc (dessous) -->
-    <group android:rotation="45" android:pivotX="54" android:pivotY="54">
-        <path android:fillColor="#ECEFEE" android:fillAlpha="0.18" android:pathData="M28.5,45.5h51a8.5,8.5 0,0 1,0 17h-51a8.5,8.5 0,0 1,0 -17z" />
-        <path android:fillColor="#ECEFEE" android:pathData="M28.5,49.5h51a4.5,4.5 0,0 1,0 9h-51a4.5,4.5 0,0 1,0 -9z" />
-    </group>
-    <!-- faisceau sarcelle (dessus) -->
-    <group android:rotation="-45" android:pivotX="54" android:pivotY="54">
-        <path android:fillColor="#4FD1C1" android:fillAlpha="0.25" android:pathData="M28.5,45.5h51a8.5,8.5 0,0 1,0 17h-51a8.5,8.5 0,0 1,0 -17z" />
-        <path android:fillColor="#4FD1C1" android:pathData="M28.5,49.5h51a4.5,4.5 0,0 1,0 9h-51a4.5,4.5 0,0 1,0 -9z" />
+    <group
+        android:scaleX="1.25"
+        android:scaleY="1.25"
+        android:translateX="24"
+        android:translateY="24">
+        <path
+            android:pathData="M 9.22 33.853 L 33.853 9.22 A 3.483 3.483 0 0 1 38.78 14.147 L 14.147 38.78 A 3.483 3.483 0 0 1 9.22 33.853 Z"
+            android:strokeColor="#14181A"
+            android:strokeWidth="1.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M 23.015 18.088 L 14.147 9.22 A 3.483 3.483 0 0 0 9.22 14.147 L 18.088 23.015"
+            android:strokeColor="#14181A"
+            android:strokeWidth="1.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M 29.912 24.985 L 38.78 33.853 A 3.483 3.483 0 0 1 33.853 38.78 L 24.985 29.912"
+            android:strokeColor="#14181A"
+            android:strokeWidth="1.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
     </group>
 </vector>
