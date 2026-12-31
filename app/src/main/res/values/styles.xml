@@ -20,19 +20,19 @@
         <item name="colorError">@color/kit_erreur</item>
         <item name="colorOnError">@color/kit_fond</item>
         <item name="elevationOverlayEnabled">false</item>
-        <!-- Accent par défaut (Sarcelle) : remplacé par la surcouche choisie -->
-        <item name="colorPrimary">@color/kit_sarcelle</item>
-        <item name="colorOnPrimary">@color/kit_sarcelle_sur_accent</item>
-        <item name="colorPrimaryContainer">@color/kit_sarcelle_doux</item>
-        <item name="colorOnPrimaryContainer">@color/kit_sarcelle_texte_doux</item>
-        <item name="colorSecondary">@color/kit_sarcelle</item>
-        <item name="colorOnSecondary">@color/kit_sarcelle_sur_accent</item>
-        <item name="colorSecondaryContainer">@color/kit_sarcelle_doux</item>
-        <item name="colorOnSecondaryContainer">@color/kit_sarcelle_texte_doux</item>
-        <item name="colorTertiary">@color/kit_sarcelle</item>
-        <item name="colorOnTertiary">@color/kit_sarcelle_sur_accent</item>
-        <item name="colorTertiaryContainer">@color/kit_sarcelle_doux</item>
-        <item name="colorOnTertiaryContainer">@color/kit_sarcelle_texte_doux</item>
+        <!-- Accent par défaut (Torrent) : remplacé par la surcouche choisie -->
+        <item name="colorPrimary">@color/kit_torrent</item>
+        <item name="colorOnPrimary">@color/kit_torrent_sur_accent</item>
+        <item name="colorPrimaryContainer">@color/kit_torrent_doux</item>
+        <item name="colorOnPrimaryContainer">@color/kit_torrent_texte_doux</item>
+        <item name="colorSecondary">@color/kit_torrent</item>
+        <item name="colorOnSecondary">@color/kit_torrent_sur_accent</item>
+        <item name="colorSecondaryContainer">@color/kit_torrent_doux</item>
+        <item name="colorOnSecondaryContainer">@color/kit_torrent_texte_doux</item>
+        <item name="colorTertiary">@color/kit_torrent</item>
+        <item name="colorOnTertiary">@color/kit_torrent_sur_accent</item>
+        <item name="colorTertiaryContainer">@color/kit_torrent_doux</item>
+        <item name="colorOnTertiaryContainer">@color/kit_torrent_texte_doux</item>
     </style>
 
     <style name="SectionTitle" parent="TextAppearance.Material3.TitleMedium" />

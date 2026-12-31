@@ -235,10 +235,10 @@ class LineColorPicker(
     private val items = mutableListOf<Pair<LineColor, Pair<FrameLayout, View>>>()
 
     private val names = mapOf(
-        LineColor.SYSTEME to KitR.string.kit_accent_systeme, LineColor.SARCELLE to KitR.string.kit_accent_sarcelle,
-        LineColor.BLEU to KitR.string.kit_accent_bleu, LineColor.PRUNE to KitR.string.kit_accent_prune,
-        LineColor.CUIVRE to KitR.string.kit_accent_cuivre, LineColor.OCRE to KitR.string.kit_accent_ocre,
-        LineColor.VERT to KitR.string.kit_accent_vert, LineColor.PERSO to KitR.string.kit_accent_perso,
+        LineColor.SYSTEME to KitR.string.kit_accent_systeme, LineColor.TORRENT to KitR.string.kit_accent_torrent,
+        LineColor.GENTIANE to KitR.string.kit_accent_gentiane, LineColor.GRENAT to KitR.string.kit_accent_grenat,
+        LineColor.ABRICOT to KitR.string.kit_accent_abricot, LineColor.GENET to KitR.string.kit_accent_genet,
+        LineColor.SAPIN to KitR.string.kit_accent_sapin, LineColor.PERSO to KitR.string.kit_accent_perso,
     )
 
     init {

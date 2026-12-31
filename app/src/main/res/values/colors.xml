@@ -2,14 +2,14 @@
 <resources>
     <!-- Couleurs du widget : celles du kit graphisme (kit-base), qui changent seules en thème sombre.
          Le code les réapplique selon les réglages ; elles servent à l'aperçu du sélecteur de widgets
-         et aux barres avant Android 12 (couleurs par défaut des lignes : Sarcelle et Cuivre). -->
+         et aux barres avant Android 12 (couleurs par défaut des lignes : Torrent et Abricot). -->
     <color name="w_bg">@color/kit_carte</color>
     <color name="w_text">@color/kit_texte</color>
     <color name="w_text_secondary">@color/kit_texte_secondaire</color>
-    <color name="w_bytel">@color/kit_sarcelle</color>
-    <color name="w_red">@color/kit_cuivre</color>
-    <color name="w_bytel_soft">@color/kit_sarcelle_doux</color>
-    <color name="w_red_soft">@color/kit_cuivre_doux</color>
+    <color name="w_bytel">@color/kit_torrent</color>
+    <color name="w_red">@color/kit_abricot</color>
+    <color name="w_bytel_soft">@color/kit_torrent_doux</color>
+    <color name="w_red_soft">@color/kit_abricot_doux</color>
     <color name="w_track">@color/kit_separateur</color>
     <color name="w_error">@color/kit_erreur</color>
 
