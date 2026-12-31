@@ -19,12 +19,12 @@ object Apparence {
 
     /** Surcouche de couleur à poser sur le thème d'un écran, avant son affichage. */
     fun surcouche(a: LineColor): Int = when (a) {
-        LineColor.SARCELLE -> R.style.Accent_Sarcelle
-        LineColor.BLEU -> R.style.Accent_Bleu
-        LineColor.PRUNE -> R.style.Accent_Prune
-        LineColor.CUIVRE -> R.style.Accent_Cuivre
-        LineColor.OCRE -> R.style.Accent_Ocre
-        LineColor.VERT -> R.style.Accent_Vert
+        LineColor.GRENAT -> R.style.Accent_Grenat
+        LineColor.ABRICOT -> R.style.Accent_Abricot
+        LineColor.GENET -> R.style.Accent_Genet
+        LineColor.SAPIN -> R.style.Accent_Sapin
+        LineColor.TORRENT -> R.style.Accent_Torrent
+        LineColor.GENTIANE -> R.style.Accent_Gentiane
         LineColor.SYSTEME, LineColor.PERSO -> R.style.Accent_Systeme
     }
 

@@ -40,7 +40,7 @@ object WidgetRenderer {
     }
 
     /**
-     * Couleur d'une ligne. Système = couleur principale du téléphone (Android 12+), sinon Sarcelle.
+     * Couleur d'une ligne. Système = couleur principale du téléphone (Android 12+), sinon Torrent.
      * Perso = la couleur choisie, la même en clair et en sombre.
      */
     fun lineColor(ctx: Context, choice: LineColor, custom: Int, night: Boolean): Int {
@@ -49,13 +49,13 @@ object WidgetRenderer {
             LineColor.SYSTEME ->
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     ctx.getColor(if (night) android.R.color.system_accent1_200 else android.R.color.system_accent1_600)
-                } else c.getColor(KitR.color.kit_sarcelle)
-            LineColor.SARCELLE -> c.getColor(KitR.color.kit_sarcelle)
-            LineColor.BLEU -> c.getColor(KitR.color.kit_bleu)
-            LineColor.PRUNE -> c.getColor(KitR.color.kit_prune)
-            LineColor.CUIVRE -> c.getColor(KitR.color.kit_cuivre)
-            LineColor.OCRE -> c.getColor(KitR.color.kit_ocre)
-            LineColor.VERT -> c.getColor(KitR.color.kit_vert)
+                } else c.getColor(KitR.color.kit_torrent)
+            LineColor.GRENAT -> c.getColor(KitR.color.kit_grenat)
+            LineColor.ABRICOT -> c.getColor(KitR.color.kit_abricot)
+            LineColor.GENET -> c.getColor(KitR.color.kit_genet)
+            LineColor.SAPIN -> c.getColor(KitR.color.kit_sapin)
+            LineColor.TORRENT -> c.getColor(KitR.color.kit_torrent)
+            LineColor.GENTIANE -> c.getColor(KitR.color.kit_gentiane)
             LineColor.PERSO -> custom or 0xFF000000.toInt()
         }
     }

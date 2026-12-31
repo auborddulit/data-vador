@@ -26,13 +26,25 @@ private enum class OldColorMode { OPERATOR, DYNAMIC, CUSTOM }
 /**
  * Couleur d'une ligne du widget : Système (couleur principale du téléphone), un des 6 accents
  * du kit graphisme, ou Perso. [key] est la valeur enregistrée : elle ne change jamais.
+ * L'ordre est celui des pastilles.
  */
 enum class LineColor(val key: String) {
-    SYSTEME("systeme"), SARCELLE("sarcelle"), BLEU("bleu"), PRUNE("prune"),
-    CUIVRE("cuivre"), OCRE("ocre"), VERT("vert"), PERSO("perso");
+    SYSTEME("systeme"), GRENAT("grenat"), ABRICOT("abricot"), GENET("genet"),
+    SAPIN("sapin"), TORRENT("torrent"), GENTIANE("gentiane"), PERSO("perso");
 
     companion object {
-        fun fromKey(key: String?): LineColor? = entries.firstOrNull { it.key == key }
+        /** Valeur enregistrée → couleur. Un accent de l'ancienne palette donne celui qui le remplace. */
+        fun fromKey(key: String?): LineColor? = entries.firstOrNull { it.key == key } ?: anciennes[key]
+
+        /** Accents de l'ancienne palette du kit (guide de style du kit, § 3). */
+        private val anciennes = mapOf(
+            "sarcelle" to TORRENT,
+            "bleu" to GENTIANE,
+            "prune" to GRENAT,
+            "cuivre" to ABRICOT,
+            "ocre" to GENET,
+            "vert" to SAPIN,
+        )
     }
 }
 
@@ -227,10 +239,10 @@ class Prefs(context: Context) {
             ?: if (oldColorMode == OldColorMode.CUSTOM) LineColor.PERSO else LineColor.SYSTEME
         set(v) = putStr("w_line_color_bytel", v.key)
 
-    /** Couleur de la ligne RED. Par défaut Cuivre, pour bien distinguer les deux lignes. */
+    /** Couleur de la ligne RED. Par défaut Abricot, pour bien distinguer les deux lignes. */
     var redLineColor: LineColor
         get() = LineColor.fromKey(sp.getString("w_line_color_red", null))
-            ?: if (oldColorMode == OldColorMode.CUSTOM) LineColor.PERSO else LineColor.CUIVRE
+            ?: if (oldColorMode == OldColorMode.CUSTOM) LineColor.PERSO else LineColor.ABRICOT
         set(v) = putStr("w_line_color_red", v.key)
 
     /** Fond du widget. L'ancienne opacité (0 à 100 %) est convertie : 90 % et plus = opaque, 40 % et plus = semi. */
